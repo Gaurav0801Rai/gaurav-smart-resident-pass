@@ -1,0 +1,44 @@
+# Secrets — NEVER commit these.
+# .env.example files are committed (templates without secrets).
+# .env.production is committed ONLY for the frontend (Vite bundles its
+# contents at build time; the value is public anyway). For backend, even
+# .env.production contains DB passwords, so it's excluded.
+backend/.env
+backend/.env.local
+backend/.env.production
+backend/.env.*.local
+
+# Frontend .env files — local overrides only (the committed .env.production
+# is fine because its only var, VITE_API_BASE_URL, is public).
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# Build artifacts
+**/node_modules/
+**/dist/
+**/build/
+**/.next/
+**/.turbo/
+
+# Deploy tooling local state
+**/.vercel/
+
+# Editor / OS junk
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# TypeScript caches
+*.tsbuildinfo
+
+# PM2 runtime artifacts (just in case anyone runs PM2 inside the repo)
+.pm2/
